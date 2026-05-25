@@ -1,0 +1,3616 @@
+[
+  {
+    "case_id": "bugsinpy_PySnooper_001",
+    "project": "PySnooper",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      18,
+      25,
+      34,
+      41
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import sys\n\nPY3 = (sys.version_info[0] == 3)\n\nif hasattr(abc, 'ABC'):\n    ABC = abc.ABC",
+    "time": 0.0009829998016357422
+  },
+  {
+    "case_id": "bugsinpy_PySnooper_002",
+    "project": "PySnooper",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 1,
+    "fp": 0,
+    "fn": 8,
+    "expected_bug_lines": [
+      15,
+      19,
+      26,
+      33,
+      39,
+      71,
+      82,
+      89,
+      96
+    ],
+    "detections": [
+      {
+        "line": 25,
+        "category": "index_out_of_bounds",
+        "pattern": "index_on_possibly_empty",
+        "confidence": 0.2,
+        "description": "Index `source[0]` could fail -- `source` may be empty or too short",
+        "verdict": "false_positive",
+        "matched_bug_line": -1
+      },
+      {
+        "line": 20,
+        "category": "index_out_of_bounds",
+        "pattern": "index_on_possibly_empty",
+        "confidence": 0.65,
+        "description": "Index `key_value[0]` could fail -- `key_value` may be empty or too short",
+        "verdict": "likely_bug",
+        "matched_bug_line": 19
+      }
+    ],
+    "findings": [
+      {
+        "line": 20,
+        "category": "index_out_of_bounds",
+        "confidence": 0.667,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['pattern:index_on_possibly_empty']. Confidence: 65%"
+      }
+    ],
+    "miss_reason": "AGENT_DISMISSED: Detector found suspicion at line 25 but agent marked it as false_positive (conf=0.20)",
+    "buggy_code": "import functools\nimport inspect\nimport opcode\nimport sys\nimport re\nimport collections\n\nfrom .variables import CommonVariable, Exploding, BaseVariable\nfrom . import utils, pycompat\n\n\nipython_filename_pattern = re.compile('^<ipython-input-([0-9]+)-.*>$')\n\n\ndef get_local_reprs(frame, watch=()):\n    code = frame.f_code\n    vars_order = code.co_varnames + code.co_cellvars + code.co_freevars + tuple(frame.f_locals.keys())\n\n    result_items = [(key, utils.get_shortish_repr(value)) for key, value in frame.f_locals.items()]\n    result_items.sort(key=lambda key_value: vars_order.index(key_value[0]))\n    result = collections.OrderedDict(result_items)\n\n    # apply tokenize.detect_encoding to decode the source into a\n    # string, then we should do that ourselves.\n    if isinstance(source[0], bytes):\n        encoding = 'ascii'",
+    "time": 0.001990795135498047
+  },
+  {
+    "case_id": "bugsinpy_ansible_001",
+    "project": "ansible",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "for search_path in search_paths:\n    b_search_path = to_bytes(os.path.join(search_path, namespace, name), errors='surrogate_or_strict')\n    if os.path.isdir(b_search_path):\n        local_collection = CollectionRequirement.from_path(b_search_path, False)\n        break\nif local_collection is None:\n        pass\n",
+    "time": 0.0009989738464355469
+  },
+  {
+    "case_id": "bugsinpy_ansible_004",
+    "project": "ansible",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      10
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from ansible.module_utils.six import string_types\nfrom ansible.playbook.attribute import FieldAttribute\nfrom ansible.utils.collection_loader import AnsibleCollectionLoader\n\n",
+    "time": 0.0009918212890625
+  },
+  {
+    "case_id": "bugsinpy_ansible_007",
+    "project": "ansible",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      10,
+      11,
+      12,
+      15
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "if \"vlan_id\" in to_remove:\n    return [\"no vlan {0}\".format(vlan_id)]\n\nfor key, value in to_set.items():\n    if key == \"vlan_id\" or value is None:\n        continue\n\n    commands.append(\"{0} {1}\".format(key, value))\n\nfor key in to_remove:\n    commands.append(\"no {0}\".format(key))\n\nif commands:\n    commands.insert(0, \"vlan {0}\".format(vlan_id))\n\nreturn commands\n",
+    "time": 0.0010161399841308594
+  },
+  {
+    "case_id": "bugsinpy_ansible_008",
+    "project": "ansible",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 8,
+    "expected_bug_lines": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import shlex\nimport pkgutil\nimport xml.etree.ElementTree as ET\n\nfrom ansible.errors import AnsibleError\nfrom ansible.module_utils._text import to_bytes, to_text",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_ansible_010",
+    "project": "ansible",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      10
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "valid_control_actions = ['ignore', 'bad', 'die', 'ok', 'done', 'reset']\n\ndef __init__(self, rule_type, rule_control, rule_path, rule_args=None):\n    self._control = None\n    self._args = None\n    self.rule_type = rule_type",
+    "time": 0.0009996891021728516
+  },
+  {
+    "case_id": "bugsinpy_ansible_013",
+    "project": "ansible",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "expected_bug_lines": [
+      16,
+      25,
+      27
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from ansible.galaxy.token import BasicAuthToken, GalaxyToken, KeycloakToken, NoTokenSentinel\nfrom ansible.module_utils.ansible_release import __version__ as ansible_version\nfrom ansible.module_utils._text import to_bytes, to_native, to_text\nfrom ansible.parsing.yaml.loader import AnsibleLoader\nfrom ansible.playbook.role.requirement import RoleRequirement\nfrom ansible.utils.display import Display\nfrom ansible.utils.plugin_docs import get_versioned_doclink\n\ndisplay = Display()\n\n",
+    "time": 0.0010046958923339844
+  },
+  {
+    "case_id": "bugsinpy_ansible_014",
+    "project": "ansible",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "expected_bug_lines": [
+      11,
+      16,
+      17
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from ansible.utils.display import Display\nfrom ansible.utils.hashing import secure_hash_s\n\ndisplay = Display()\n\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_ansible_016",
+    "project": "ansible",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "expected_bug_lines": [
+      4,
+      5,
+      14,
+      16,
+      23,
+      25
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n        # The fields for ARM CPUs do not always include 'vendor_id' or 'model name',\n        # and sometimes includes both 'processor' and 'Processor'.\n        # Always use 'processor' count for ARM systems",
+    "time": 0.0009970664978027344
+  },
+  {
+    "case_id": "bugsinpy_black_006",
+    "project": "black",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 17,
+    "expected_bug_lines": [
+      13,
+      14,
+      15,
+      16,
+      41,
+      45,
+      46,
+      47,
+      51,
+      54,
+      61,
+      62,
+      71,
+      83,
+      90,
+      111,
+      124
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from blib2to3.pgen2 import driver, token\nfrom blib2to3.pgen2.grammar import Grammar\nfrom blib2to3.pgen2.parse import ParseError\n\n\n__version__ = \"19.3b0\"",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_black_016",
+    "project": "black",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      8
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\"\"\"Generate all files under `path` whose paths are not excluded by the\n`exclude` regex, but are included by the `include` regex.\n\n`report` is where output about exclusions goes.\n\"\"\"\nassert root.is_absolute(), f\"INTERNAL ERROR: `root` must be absolute but is {root}\"\nfor child in path.iterdir():\n    normalized_path = \"/\" + child.resolve().relative_to(root).as_posix()\n    if child.is_dir():\n        normalized_path += \"/\"\n    exclude_match = exclude.search(normalized_path)\n",
+    "time": 0.003000020980834961
+  },
+  {
+    "case_id": "bugsinpy_black_018",
+    "project": "black",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "expected_bug_lines": [
+      10,
+      11,
+      18,
+      25,
+      32,
+      39,
+      43,
+      56,
+      57
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from concurrent.futures import Executor, ProcessPoolExecutor\nfrom enum import Enum, Flag\nfrom functools import partial, wraps\nimport keyword\nimport logging\nfrom multiprocessing import Manager",
+    "time": 0.0010025501251220703
+  },
+  {
+    "case_id": "bugsinpy_black_022",
+    "project": "black",
+    "category": "none_dereference",
+    "status": "PARTIAL",
+    "tp": 0,
+    "fp": 1,
+    "fn": 63,
+    "expected_bug_lines": [
+      4,
+      11,
+      25,
+      32,
+      33,
+      41,
+      54,
+      60,
+      67,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      98,
+      99,
+      100,
+      106,
+      107,
+      108,
+      109,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      119,
+      126,
+      133,
+      134,
+      135,
+      136,
+      143,
+      148,
+      155,
+      156,
+      157,
+      158,
+      159,
+      166,
+      173,
+      174,
+      181,
+      182,
+      192,
+      200,
+      201,
+      202,
+      203,
+      210,
+      217
+    ],
+    "detections": [
+      {
+        "line": 18,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `Union` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [
+      {
+        "line": 18,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      }
+    ],
+    "miss_reason": "DETECTOR_MISS: Detectors found patterns at other lines but not near the expected bug lines",
+    "buggy_code": "import asyncio\nfrom asyncio.base_events import BaseEventLoop\nfrom concurrent.futures import Executor, ProcessPoolExecutor\nfrom functools import partial\nimport keyword\nimport os\nfrom pathlib import Path\nimport tokenize\nimport sys\nfrom typing import (\n    Dict, Generic, Iterable, Iterator, List, Optional, Set, Tuple, Type, TypeVar, Union\n)\n\nfrom attr import dataclass, Factory\nNodeType = int\nLeafID = int\nPriority = int\nLN = Union[Leaf, Node]\nout = partial(click.secho, bold=True, err=True)\nerr = partial(click.secho, fg='red', err=True)\n\n",
+    "time": 0.002009868621826172
+  },
+  {
+    "case_id": "bugsinpy_cookiecutter_001",
+    "project": "cookiecutter",
+    "category": "resource_leak",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "context = OrderedDict([])\n\ntry:\n    with open(context_file) as file_handle:\n        obj = json.load(file_handle, object_pairs_hook=OrderedDict)\nexcept ValueError as e:\n    # JSON decoding error.  Let's throw a new exception that is more\n        pass\n",
+    "time": 0.0010256767272949219
+  },
+  {
+    "case_id": "bugsinpy_fastapi_004",
+    "project": "fastapi",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "operation_parameters = get_openapi_operation_parameters(all_route_params)\nparameters.extend(operation_parameters)\nif parameters:\n    operation[\"parameters\"] = parameters",
+    "time": 0.0009412765502929688
+  },
+  {
+    "case_id": "bugsinpy_fastapi_009",
+    "project": "fastapi",
+    "category": "none_dereference",
+    "status": "PARTIAL",
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "expected_bug_lines": [
+      16
+    ],
+    "detections": [
+      {
+        "line": 5,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `Type` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [
+      {
+        "line": 5,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      }
+    ],
+    "miss_reason": "DETECTOR_MISS: Detectors found patterns at other lines but not near the expected bug lines",
+    "buggy_code": "for f in flat_dependant.body_params:\n    BodyModel.__fields__[f.name] = get_schema_compatible_field(field=f)\nrequired = any(True for f in flat_dependant.body_params if f.required)\nif any(isinstance(f.schema, params.File) for f in flat_dependant.body_params):\n    BodySchema: Type[params.Body] = params.File",
+    "time": 0.001990795135498047
+  },
+  {
+    "case_id": "bugsinpy_fastapi_011",
+    "project": "fastapi",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      9
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n\ndef is_scalar_field(field: Field) -> bool:\n    return (\n        field.shape == Shape.SINGLETON\n        and not lenient_issubclass(field.type_, BaseModel)\n        and not lenient_issubclass(field.type_, sequence_types + (dict,))\n        and not isinstance(field.schema, params.Body)\n    )\n\n\ndef is_scalar_sequence_field(field: Field) -> bool:\n        pass\n",
+    "time": 0.00101470947265625
+  },
+  {
+    "case_id": "bugsinpy_httpie_001",
+    "project": "httpie",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      14,
+      15
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import os\nimport re\nimport sys\nimport mimetypes\nimport threading\nfrom time import sleep, time",
+    "time": 0.0009791851043701172
+  },
+  {
+    "case_id": "bugsinpy_httpie_005",
+    "project": "httpie",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\"\"\"A type used with `argparse`.\"\"\"\ndef __init__(self, *separators):\n    self.separators = separators\n\ndef __call__(self, string):\n    found = {}\n    for sep in self.separators:\n        regex = '[^\\\\\\\\]' + sep\n        match = re.search(regex, string)\n        if match:\n            found[match.start() + 1] = sep\n\n    if not found:\n        #noinspection PyExceptionInherit\n        pass\n",
+    "time": 0.002003908157348633
+  },
+  {
+    "case_id": "bugsinpy_keras_001",
+    "project": "keras",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 71,
+    "expected_bug_lines": [
+      10,
+      17,
+      24,
+      37,
+      38,
+      47,
+      48,
+      57,
+      58,
+      65,
+      66,
+      73,
+      74,
+      81,
+      82,
+      85,
+      86,
+      101,
+      104,
+      105,
+      115,
+      117,
+      119,
+      120,
+      122,
+      127,
+      129,
+      131,
+      132,
+      134,
+      141,
+      148,
+      150,
+      151,
+      152,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      166,
+      167,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      180,
+      181,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      197,
+      198,
+      199,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from tensorflow.python.ops import ctc_ops as ctc\nfrom .common import floatx, epsilon, image_data_format\n\nimport functools\nimport threading\n\n    # Returns",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_keras_008",
+    "project": "keras",
+    "category": "index_out_of_bounds",
+    "status": "PARTIAL",
+    "tp": 0,
+    "fp": 1,
+    "fn": 4,
+    "expected_bug_lines": [
+      17,
+      18,
+      35,
+      36
+    ],
+    "detections": [
+      {
+        "line": 12,
+        "category": "index_out_of_bounds",
+        "pattern": "index_on_possibly_empty",
+        "confidence": 0.65,
+        "description": "Index `input_data[0]` could fail -- `input_data` may be empty or too short",
+        "verdict": "likely_bug",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [
+      {
+        "line": 12,
+        "category": "index_out_of_bounds",
+        "confidence": 0.667,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['pattern:index_on_possibly_empty']. Confidence: 65%"
+      }
+    ],
+    "miss_reason": "DETECTOR_MISS: Detectors found patterns at other lines but not near the expected bug lines",
+    "buggy_code": "unprocessed_nodes = {}\n\ndef add_unprocessed_node(layer, node_data):\n    if layer not in unprocessed_nodes:\n        unprocessed_nodes[layer] = [node_data]\n    else:\n        unprocessed_nodes[layer].append(node_data)\n\ndef process_node(layer, node_data):\n    input_tensors = []\n    for input_data in node_data:\n        inbound_layer_name = input_data[0]",
+    "time": 0.002984285354614258
+  },
+  {
+    "case_id": "bugsinpy_keras_009",
+    "project": "keras",
+    "category": "index_out_of_bounds",
+    "status": "PASS",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [
+      4,
+      5
+    ],
+    "detections": [
+      {
+        "line": 5,
+        "category": "none_dereference",
+        "pattern": "attribute_access_on_optional",
+        "confidence": 0.9,
+        "description": "Variable `ending_point` may be None when accessed via `ending_point in `ending_point Sub ...` (TypeError if None)` (assigned from `docstring.find('\\n\\n', starting_point)`)",
+        "verdict": "likely_bug",
+        "matched_bug_line": 5
+      },
+      {
+        "line": 4,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.2,
+        "description": "Variable index on `docstring` which could be empty",
+        "verdict": "false_positive",
+        "matched_bug_line": -1
+      },
+      {
+        "line": 7,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.2,
+        "description": "Variable index on `docstring` which could be empty",
+        "verdict": "false_positive",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [
+      {
+        "line": 5,
+        "category": "none_dereference",
+        "confidence": 0.98,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['variable_can_be_none', 'no_none_guard_found']. Confidence: 90%"
+      }
+    ],
+    "miss_reason": "",
+    "buggy_code": "def process_list_block(docstring, starting_point, section_end,\n                       leading_spaces, marker):\n    ending_point = docstring.find('\\n\\n', starting_point)\n    block = docstring[starting_point:(None if ending_point == -1 else\n                                      ending_point - 1)]\n    # Place marker for later reinjection.\n    docstring_slice = docstring[starting_point:section_end].replace(block, marker)",
+    "time": 0.0009906291961669922
+  },
+  {
+    "case_id": "bugsinpy_keras_011",
+    "project": "keras",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 21,
+    "expected_bug_lines": [
+      10,
+      11,
+      18,
+      27,
+      28,
+      35,
+      42,
+      49,
+      56,
+      63,
+      64,
+      71,
+      78,
+      85,
+      92,
+      93,
+      100,
+      107,
+      114,
+      142,
+      151
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import warnings\nimport numpy as np\n\nfrom .training_utils import iter_sequence_infinite\nfrom .. import backend as K\nfrom ..utils.data_utils import Sequence",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_keras_015",
+    "project": "keras",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "expected_bug_lines": [
+      10,
+      17,
+      19,
+      26,
+      28
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import time\nimport json\nimport warnings\n\nfrom collections import deque\nfrom collections import OrderedDict",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_keras_016",
+    "project": "keras",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 7,
+    "expected_bug_lines": [
+      10,
+      11,
+      18,
+      20,
+      24,
+      28,
+      29
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ndef __init__(self, layers=None, name=None):\n    super(Sequential, self).__init__(name=name)\n\n    # Add to the model any layers passed to the constructor.\n    if layers:\n        for layer in self._layers:\n            x = layer(x)\n        self.outputs = [x]\n        if self._layers:\n            self._layers[0].batch_input_shape = batch_shape\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_keras_020",
+    "project": "keras",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 19,
+    "expected_bug_lines": [
+      4,
+      11,
+      20,
+      32,
+      39,
+      52,
+      59,
+      60,
+      61,
+      70,
+      77,
+      84,
+      105,
+      109,
+      116,
+      123,
+      128,
+      133,
+      142
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n\ndef conv2d_transpose(x, kernel, output_shape, strides=(1, 1),\n                     padding='valid', data_format=None):\n    data_format = normalize_data_format(data_format)\n\n    x = _preprocess_conv2d_input(x, data_format)",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_keras_033",
+    "project": "keras",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      4,
+      5,
+      7,
+      9
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "if lower:\n    text = text.lower()\n\nif sys.version_info < (3,) and isinstance(text, unicode):\n    translate_map = dict((ord(c), unicode(split)) for c in filters)\nelse:\n    translate_map = maketrans(filters, split * len(filters))\n\ntext = text.translate(translate_map)\nseq = text.split(split)\nreturn [i for i in seq if i]\n\n",
+    "time": 0.0019919872283935547
+  },
+  {
+    "case_id": "bugsinpy_keras_039",
+    "project": "keras",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [
+      {
+        "line": 1,
+        "category": "division_by_zero",
+        "pattern": "subtraction_divisor",
+        "confidence": 0.6,
+        "description": "Division by `now - self.start` which could be zero",
+        "verdict": "likely_bug",
+        "matched_bug_line": 4
+      }
+    ],
+    "findings": [
+      {
+        "line": 1,
+        "category": "division_by_zero",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: []. Confidence: 60%"
+      }
+    ],
+    "miss_reason": "",
+    "buggy_code": "info = ' - %.0fs' % (now - self.start)\nif self.verbose == 1:\n    if (not force and (now - self.last_update) < self.interval and\n            current < self.target):\n        return\n\n    prev_total_width = self.total_width\n",
+    "time": 0.0010063648223876953
+  },
+  {
+    "case_id": "bugsinpy_keras_041",
+    "project": "keras",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 21,
+    "expected_bug_lines": [
+      10,
+      23,
+      28,
+      30,
+      34,
+      41,
+      42,
+      43,
+      50,
+      51,
+      52,
+      64,
+      71,
+      77,
+      89,
+      96,
+      98,
+      99,
+      102,
+      109,
+      115
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import tarfile\nimport threading\nimport time\nimport zipfile\nfrom abc import abstractmethod\nfrom multiprocessing.pool import ThreadPool",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_keras_044",
+    "project": "keras",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "\n@property\ndef trainable_weights(self):\n    if isinstance(self.cell, Layer):\n        return self.cell.trainable_weights\n    return []\n@property\ndef non_trainable_weights(self):\n    if isinstance(self.cell, Layer):\n        return self.cell.non_trainable_weights\n    return []\n\n",
+    "time": 0.001990795135498047
+  },
+  {
+    "case_id": "bugsinpy_luigi_011",
+    "project": "luigi",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nif (best_task and batched_params and task.family == best_task.family and\n        len(batched_tasks) < max_batch_size and task.is_batchable() and all(\n        task.params.get(name) == value for name, value in unbatched_params.items())):\n    for name, params in batched_params.items():\n        params.append(task.params.get(name))\n    batched_tasks.append(task)\n",
+    "time": 0.0029821395874023438
+  },
+  {
+    "case_id": "bugsinpy_luigi_014",
+    "project": "luigi",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "expected_bug_lines": [
+      4,
+      6,
+      13,
+      14,
+      21,
+      22,
+      23,
+      24,
+      31
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "# These disables last for disable_persist seconds.\ndisable_window = parameter.IntParameter(default=3600,\n                                        config_path=dict(section='scheduler', name='disable-window-seconds'))\ndisable_failures = parameter.IntParameter(default=None,\n                                          config_path=dict(section='scheduler', name='disable-num-failures'))\ndisable_hard_timeout = parameter.IntParameter(default=None,\n                                              config_path=dict(section='scheduler', name='disable-hard-timeout'))\ndisable_persist = parameter.IntParameter(default=86400,\n                                         config_path=dict(section='scheduler', name='disable-persist-seconds'))",
+    "time": 0.0010173320770263672
+  },
+  {
+    "case_id": "bugsinpy_luigi_015",
+    "project": "luigi",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      5
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "def get_necessary_tasks(self):\n    necessary_tasks = set()\n    for task in self.get_active_tasks():\n        if task.status not in (DONE, DISABLED) or \\\n                getattr(task, 'scheduler_disable_time', None) is not None:\n            necessary_tasks.update(task.deps)\n            necessary_tasks.add(task.id)\n    return necessary_tasks\n",
+    "time": 0.0009279251098632812
+  },
+  {
+    "case_id": "bugsinpy_luigi_016",
+    "project": "luigi",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nfor task in self._state.get_active_tasks():\n    self._state.fail_dead_worker_task(task, self._config, assistant_ids)\n    if task.id not in necessary_tasks and self._state.prune(task, self._config):\n        remove_tasks.append(task.id)\n\nself._state.inactivate_tasks(remove_tasks)\n",
+    "time": 0.0010066032409667969
+  },
+  {
+    "case_id": "bugsinpy_luigi_020",
+    "project": "luigi",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      5
+    ],
+    "detections": [
+      {
+        "line": 4,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.2,
+        "description": "Variable index on `params` which could be empty",
+        "verdict": "false_positive",
+        "matched_bug_line": -1
+      },
+      {
+        "line": 5,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.2,
+        "description": "Variable index on `params` which could be empty",
+        "verdict": "false_positive",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [],
+    "miss_reason": "AGENT_DISMISSED: Detector found suspicion at line 4 but agent marked it as false_positive (conf=0.20)",
+    "buggy_code": "params_str = {}\nparams = dict(self.get_params())\nfor param_name, param_value in six.iteritems(self.param_kwargs):\n    if params[param_name].significant:\n        params_str[param_name] = params[param_name].serialize(param_value)\n\nreturn params_str\n\n",
+    "time": 0.0009968280792236328
+  },
+  {
+    "case_id": "bugsinpy_luigi_023",
+    "project": "luigi",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      19
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "class WorkerSchedulerFactory(object):\n\n    def create_local_scheduler(self):\n        return scheduler.CentralPlannerScheduler()\n\n    def create_remote_scheduler(self, host, port):\n        return rpc.RemoteScheduler(host=host, port=port)",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_luigi_033",
+    "project": "luigi",
+    "category": "index_out_of_bounds",
+    "status": "PASS",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [
+      {
+        "line": 1,
+        "category": "division_by_zero",
+        "pattern": "unknown_divisor",
+        "confidence": 0.5,
+        "description": "Division by `(task_name, args, kwargs)` which could be zero",
+        "verdict": "uncertain",
+        "matched_bug_line": -1
+      },
+      {
+        "line": 7,
+        "category": "division_by_zero",
+        "pattern": "unknown_divisor",
+        "confidence": 0.75,
+        "description": "Division by `(exc_desc, len(positional_params), len(args))` which could be zero",
+        "verdict": "likely_bug",
+        "matched_bug_line": 4
+      }
+    ],
+    "findings": [
+      {
+        "line": 7,
+        "category": "division_by_zero",
+        "confidence": 0.775,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['divisor_from_len_could_be_zero']. Confidence: 75%"
+      }
+    ],
+    "miss_reason": "",
+    "buggy_code": "exc_desc = '%s[args=%s, kwargs=%s]' % (task_name, args, kwargs)\n\n# Fill in the positional arguments\npositional_params = [(n, p) for n, p in params if p.significant]\nfor i, arg in enumerate(args):\n    if i >= len(positional_params):\n        raise parameter.UnknownParameterException('%s: takes at most %d parameters (%d given)' % (exc_desc, len(positional_params), len(args)))\n",
+    "time": 0.0020685195922851562
+  },
+  {
+    "case_id": "bugsinpy_matplotlib_001",
+    "project": "matplotlib",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 18,
+    "expected_bug_lines": [
+      10,
+      15,
+      16,
+      17,
+      18,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      37,
+      38,
+      39,
+      54,
+      55,
+      56,
+      65
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from matplotlib.backend_managers import ToolManager\nfrom matplotlib.transforms import Affine2D\nfrom matplotlib.path import Path\n\n\n_log = logging.getLogger(__name__)",
+    "time": 0.00091552734375
+  },
+  {
+    "case_id": "bugsinpy_matplotlib_012",
+    "project": "matplotlib",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 14,
+    "expected_bug_lines": [
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      19,
+      20,
+      22,
+      23,
+      25,
+      26,
+      27
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "if not np.iterable(xmax):\n    xmax = [xmax]\n\ny, xmin, xmax = cbook.delete_masked_points(y, xmin, xmax)\n\ny = np.ravel(y)\nxmin = np.resize(xmin, y.shape)\nxmax = np.resize(xmax, y.shape)\n\nverts = [((thisxmin, thisy), (thisxmax, thisy))\n         for thisxmin, thisxmax, thisy in zip(xmin, xmax, y)]\nlines = mcoll.LineCollection(verts, colors=colors,\n                             linestyles=linestyles, label=label)\nself.add_collection(lines, autolim=False)\nlines.update(kwargs)\nif not np.iterable(ymax):\n    ymax = [ymax]\n\nx, ymin, ymax = cbook.delete_masked_points(x, ymin, ymax)\n\nx = np.ravel(x)\nymin = np.resize(ymin, x.shape)\nymax = np.resize(ymax, x.shape)\n\nverts = [((thisx, thisymin), (thisx, thisymax))\n         for thisx, thisymin, thisymax in zip(x, ymin, ymax)]\nlines = mcoll.LineCollection(verts, colors=colors,\n                             linestyles=linestyles, label=label)\nself.add_collection(lines, autolim=False)\nlines.update(kwargs)\n",
+    "time": 0.006019115447998047
+  },
+  {
+    "case_id": "bugsinpy_matplotlib_014",
+    "project": "matplotlib",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ndef update(self, kwargs):\n    # docstring inherited\n    # Update bbox last, as it depends on font properties.\n    sentinel = object()  # bbox can be None, so use another sentinel.\n    bbox = kwargs.pop(\"bbox\", sentinel)\n    super().update(kwargs)\n    if bbox is not sentinel:\n        pass\n",
+    "time": 0.0010056495666503906
+  },
+  {
+    "case_id": "bugsinpy_matplotlib_015",
+    "project": "matplotlib",
+    "category": "none_dereference",
+    "status": "PARTIAL",
+    "tp": 1,
+    "fp": 1,
+    "fn": 11,
+    "expected_bug_lines": [
+      4,
+      13,
+      22,
+      23,
+      30,
+      31,
+      32,
+      33,
+      37,
+      44,
+      51,
+      60
+    ],
+    "detections": [
+      {
+        "line": 2,
+        "category": "index_out_of_bounds",
+        "pattern": "index_on_possibly_empty",
+        "confidence": 0.65,
+        "description": "Index `ax[0]` could fail -- `ax` may be empty or too short",
+        "verdict": "likely_bug",
+        "matched_bug_line": 4
+      },
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "pattern": "index_on_possibly_empty",
+        "confidence": 0.65,
+        "description": "Index `ax[0]` could fail -- `ax` may be empty or too short",
+        "verdict": "likely_bug",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [
+      {
+        "line": 2,
+        "category": "index_out_of_bounds",
+        "confidence": 0.667,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['pattern:index_on_possibly_empty']. Confidence: 65%"
+      },
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "confidence": 0.667,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['pattern:index_on_possibly_empty']. Confidence: 65%"
+      }
+    ],
+    "miss_reason": "DETECTOR_MISS: Detectors found patterns at other lines but not near the expected bug lines",
+    "buggy_code": "\npcm = ax[0].pcolormesh(X, Y, Z1,\n                       norm=colors.SymLogNorm(linthresh=0.03, linscale=0.03,\n                                              vmin=-1.0, vmax=1.0),\n                       cmap='RdBu_r')\nfig.colorbar(pcm, ax=ax[0], extend='both')\n",
+    "time": 0.000990152359008789
+  },
+  {
+    "case_id": "bugsinpy_matplotlib_021",
+    "project": "matplotlib",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "expected_bug_lines": [
+      4,
+      14,
+      16,
+      18,
+      22
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nzdelta = 0.1\n\ndef line_props_with_rcdefaults(subkey, explicit, zdelta=0):\n    d = {k.split('.')[-1]: v for k, v in rcParams.items()\n         if k.startswith(f'boxplot.{subkey}')}\n    d['zorder'] = zorder + zdelta\n    if explicit is not None:\n        d.update(\n            cbook.normalize_kwargs(explicit, mlines.Line2D._alias_map))",
+    "time": 0.0009944438934326172
+  },
+  {
+    "case_id": "bugsinpy_matplotlib_022",
+    "project": "matplotlib",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "if bin_range is not None:\n    bin_range = self.convert_xunits(bin_range)\n\n# We need to do to 'weights' what was done to 'x'\nif weights is not None:\n    w = cbook._reshape_2D(weights, 'weights')\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_matplotlib_030",
+    "project": "matplotlib",
+    "category": "none_dereference",
+    "status": "PARTIAL",
+    "tp": 9,
+    "fp": 2,
+    "fn": 1,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "detections": [
+      {
+        "line": 8,
+        "category": "division_by_zero",
+        "pattern": "subtraction_divisor",
+        "confidence": 0.6,
+        "description": "Division by `x[ind] - x[ind - 1]` which could be zero",
+        "verdict": "likely_bug",
+        "matched_bug_line": 11
+      },
+      {
+        "line": 8,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `xind` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": 11
+      },
+      {
+        "line": 8,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.5,
+        "description": "Variable index on `x` which could be empty",
+        "verdict": "",
+        "matched_bug_line": 11
+      },
+      {
+        "line": 10,
+        "category": "index_out_of_bounds",
+        "pattern": "index_on_possibly_empty",
+        "confidence": 0.65,
+        "description": "Index `y1[0]` could fail -- `y1` may be empty or too short",
+        "verdict": "likely_bug",
+        "matched_bug_line": 13
+      },
+      {
+        "line": 11,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `y1` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": -1
+      },
+      {
+        "line": 12,
+        "category": "index_out_of_bounds",
+        "pattern": "index_on_possibly_empty",
+        "confidence": 0.65,
+        "description": "Index `y0[-1]` could fail -- `y0` may be empty or too short",
+        "verdict": "likely_bug",
+        "matched_bug_line": -1
+      },
+      {
+        "line": 11,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.5,
+        "description": "Variable index on `y0` which could be empty",
+        "verdict": "",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [
+      {
+        "line": 8,
+        "category": "division_by_zero",
+        "confidence": 1.0,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: []. Confidence: 60%"
+      },
+      {
+        "line": 8,
+        "category": "index_out_of_bounds",
+        "confidence": 0.71,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      },
+      {
+        "line": 10,
+        "category": "index_out_of_bounds",
+        "confidence": 0.767,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['pattern:index_on_possibly_empty']. Confidence: 65%"
+      },
+      {
+        "line": 11,
+        "category": "index_out_of_bounds",
+        "confidence": 0.71,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      },
+      {
+        "line": 12,
+        "category": "index_out_of_bounds",
+        "confidence": 0.667,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['pattern:index_on_possibly_empty']. Confidence: 65%"
+      }
+    ],
+    "miss_reason": "DETECTOR_MISS: Detectors found patterns at other lines but not near the expected bug lines",
+    "buggy_code": "if (np.diff(x) < 0).any():\n    raise ValueError(\"data mapping points must have x in increasing order\")\n# begin generation of lookup table\nx = x * (N - 1)\nxind = (N - 1) * np.linspace(0, 1, N) ** gamma\nind = np.searchsorted(x, xind)[1:-1]\n\ndistance = (xind[1:-1] - x[ind - 1]) / (x[ind] - x[ind - 1])\nlut = np.concatenate([\n    [y1[0]],\n    distance * (y0[ind] - y1[ind - 1]) + y1[ind - 1],\n    [y0[-1]],\n])\n# ensure that the lut is confined to values between 0 and 1 by clipping it\nreturn np.clip(lut, 0.0, 1.0)\n\n",
+    "time": 0.0030257701873779297
+  },
+  {
+    "case_id": "bugsinpy_pandas_002",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      7
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nif not isinstance(key, tuple):\n    key = _tuplify(self.ndim, key)\nif len(key) != self.ndim:\n    raise ValueError(\"Not enough indexers for scalar access (setting)!\")\n\nkey = list(self._convert_key(key, is_setter=True))\nself.obj._set_value(*key, value=value, takeable=self._takeable)\n\n",
+    "time": 0.0009937286376953125
+  },
+  {
+    "case_id": "bugsinpy_pandas_003",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      11
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "if copy:\n    new_values = new_values.copy()\n\nassert isinstance(self.index, PeriodIndex)\nnew_index = self.index.to_timestamp(freq=freq, how=how)  # type: ignore",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_pandas_007",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "expected_bug_lines": [
+      4,
+      5,
+      6
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "left_indexer = self.get_indexer(target, \"pad\", limit=limit)\nright_indexer = self.get_indexer(target, \"backfill\", limit=limit)\n\ntarget = np.asarray(target)\nleft_distances = abs(self.values[left_indexer] - target)\nright_distances = abs(self.values[right_indexer] - target)\n\nop = operator.lt if self.is_monotonic_increasing else operator.le",
+    "time": 0.0019817352294921875
+  },
+  {
+    "case_id": "bugsinpy_pandas_008",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nmask = missing.mask_missing(values, to_replace)\n\nif not mask.any():\n    if inplace:\n        return [self]\n    return [self.copy()]\n",
+    "time": 0.0010073184967041016
+  },
+  {
+    "case_id": "bugsinpy_pandas_009",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "expected_bug_lines": [
+      4,
+      11,
+      20,
+      27,
+      30
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from pandas.core.dtypes.dtypes import CategoricalDtype\nfrom pandas.core.dtypes.generic import ABCIndexClass, ABCSeries\nfrom pandas.core.dtypes.inference import is_hashable\nfrom pandas.core.dtypes.missing import isna, notna\n\nfrom pandas.core import ops\nfrom pandas.core.accessor import PandasDelegate, delegate_names",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_pandas_010",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [
+      {
+        "line": 7,
+        "category": "none_dereference",
+        "pattern": "attribute_access_on_optional",
+        "confidence": 0.9,
+        "description": "Variable `new_values` may be None when accessed via `new_values.shape` (assigned from `self.values if inplace else self.values.copy()`)",
+        "verdict": "likely_bug",
+        "matched_bug_line": 4
+      }
+    ],
+    "findings": [
+      {
+        "line": 7,
+        "category": "none_dereference",
+        "confidence": 0.98,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['variable_can_be_none', 'no_none_guard_found']. Confidence: 90%"
+      }
+    ],
+    "miss_reason": "",
+    "buggy_code": "\nnew_values = self.values if inplace else self.values.copy()\n\nif isinstance(new, np.ndarray) and len(new) == len(mask):\n    new = new[mask]\n\nmask = _safe_reshape(mask, new_values.shape)\n",
+    "time": 0.0019659996032714844
+  },
+  {
+    "case_id": "bugsinpy_pandas_011",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "for hlevel, level in zip(zipped, levels):\n    to_concat = []\n    for key, index in zip(hlevel, indexes):\n        try:\n            i = level.get_loc(key)\n        except KeyError as err:\n            raise ValueError(f\"Key {key} not in level {level}\") from err\n\n        to_concat.append(np.repeat(i, len(index)))\n    codes_list.append(np.concatenate(to_concat))\n",
+    "time": 0.002010822296142578
+  },
+  {
+    "case_id": "bugsinpy_pandas_026",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      11
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ngood = self._codes != -1\nif not good.all():\n    if skipna:\n        pointer = self._codes[good].min()\n    else:\n        return np.nan\n\ngood = self._codes != -1\nif not good.all():\n    if skipna:\n        pointer = self._codes[good].max()\n    else:\n        return np.nan\n",
+    "time": 0.001988649368286133
+  },
+  {
+    "case_id": "bugsinpy_pandas_028",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.2,
+        "description": "Variable index on `others` which could be empty",
+        "verdict": "false_positive",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [],
+    "miss_reason": "AGENT_DISMISSED: Detector found suspicion at line 6 but agent marked it as false_positive (conf=0.20)",
+    "buggy_code": "if isinstance(others, ABCSeries):\n    return [others]\nelif isinstance(others, ABCIndexClass):\n    return [Series(others._values, index=others)]\nelif isinstance(others, ABCDataFrame):\n    return [others[x] for x in others]\nelif isinstance(others, np.ndarray) and others.ndim == 2:\n        pass\n",
+    "time": 0.0010170936584472656
+  },
+  {
+    "case_id": "bugsinpy_pandas_030",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "for date_unit in date_units:\n    try:\n        new_data = to_datetime(new_data, errors=\"raise\", unit=date_unit)\n    except (ValueError, OverflowError):\n        continue\n    return new_data, True\nreturn data, False\n",
+    "time": 0.0010237693786621094
+  },
+  {
+    "case_id": "bugsinpy_pandas_031",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      11,
+      13
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from pandas.core.dtypes.cast import maybe_cast_result\nfrom pandas.core.dtypes.common import (\n    ensure_float,\n    is_datetime64_dtype,\n    is_integer_dtype,\n    is_numeric_dtype,\n    is_object_dtype,\n                )\n",
+    "time": 0.001007080078125
+  },
+  {
+    "case_id": "bugsinpy_pandas_037",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nfrom pandas import compat\nfrom pandas.core import ops\nfrom pandas.core.arrays import PandasArray\nfrom pandas.core.construction import extract_array\nfrom pandas.core.indexers import check_array_indexer\nfrom pandas.core.missing import isna",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_pandas_038",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      11
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "comp_ids, obs_ids = compress_group_index(group_index, sort=False)\nrecons_codes = decons_obs_group_ids(comp_ids, obs_ids, shape, ccodes, xnull=False)\n\nif rlocs == []:\n    # Everything is in clocs, so the dummy df has a regular index\n    dummy_index = Index(obs_ids, name=\"__placeholder__\")\nelse:\n        for i in range(len(clocs)):\n            val = clocs[i]\n            result = result.unstack(val, fill_value=fill_value)\n            clocs = [v if i > v else v - 1 for v in clocs]\n\n        return result\n\n",
+    "time": 0.001941680908203125
+  },
+  {
+    "case_id": "bugsinpy_pandas_040",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "expected_bug_lines": [
+      4,
+      11,
+      24,
+      31,
+      39,
+      46
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import datetime\nfrom functools import partial\nimport string\nfrom typing import TYPE_CHECKING, Optional, Tuple, Union\nimport warnings\n\nimport numpy as np\n\nfrom pandas._libs import Timedelta, hashtable as libhashtable, lib\nimport pandas._libs.join as libjoin\nfrom pandas._typing import FrameOrSeries\nfrom pandas.errors import MergeError\nfrom pandas.util._decorators import Appender, Substitution\n",
+    "time": 0.001020669937133789
+  },
+  {
+    "case_id": "bugsinpy_pandas_043",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      17
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n\ndef _should_reindex_frame_op(\n    left: \"DataFrame\", right, axis, default_axis: int, fill_value, level\n) -> bool:\n    \"\"\"\n    Check if this is an operation between DataFrames that will need to reindex.\n    \"\"\"\n    assert isinstance(left, ABCDataFrame)\n\n    if not isinstance(right, ABCDataFrame):\n        return False\n\n    @Appender(doc)\n    def f(self, other, axis=default_axis, level=None, fill_value=None):\n\n        if _should_reindex_frame_op(self, other, axis, default_axis, fill_value, level):\n            return _frame_arith_method_with_reindex(self, other, op)\n\n        self, other = _align_method_FRAME(self, other, axis, flex=True, level=level)\n",
+    "time": 0.0010254383087158203
+  },
+  {
+    "case_id": "bugsinpy_pandas_052",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "PARTIAL",
+    "tp": 12,
+    "fp": 1,
+    "fn": 6,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      24,
+      27
+    ],
+    "detections": [
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `val` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": 9
+      },
+      {
+        "line": 19,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `ids` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": 19
+      },
+      {
+        "line": 19,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.5,
+        "description": "Variable index on `val` which could be empty",
+        "verdict": "",
+        "matched_bug_line": 19
+      },
+      {
+        "line": 24,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `val` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": 27
+      },
+      {
+        "line": 23,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `ids` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      },
+      {
+        "line": 19,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      },
+      {
+        "line": 24,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      },
+      {
+        "line": 23,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      }
+    ],
+    "miss_reason": "DETECTOR_MISS: Detectors found patterns at other lines but not near the expected bug lines",
+    "buggy_code": "\nval = self.obj._internal_get_values()\n\n# GH 27951\n# temporary fix while we wait for NumPy bug 12629 to be fixed\nval[isna(val)] = np.datetime64(\"NaT\")\n\ntry:\n    sorter = np.lexsort((val, ids))\nexcept TypeError:  # catches object dtypes\n    msg = f\"val.dtype must be object, got {val.dtype}\"\n    assert val.dtype == object, msg\n    val, _ = algorithms.factorize(val, sort=False)\n    sorter = np.lexsort((val, ids))\n    _isna = lambda a: a == -1\nelse:\n    _isna = isna\n\nids, val = ids[sorter], val[sorter]\n\n# group boundaries are where group ids change\n# unique observations are where sorted values change\nidx = np.r_[0, 1 + np.nonzero(ids[1:] != ids[:-1])[0]]\ninc = np.r_[1, val[1:] != val[:-1]]\n\n# 1st item of each group is a new unique observation\nmask = _isna(val)\nif dropna:\n    inc[idx] = 1\n    inc[mask] = 0\n",
+    "time": 0.0039751529693603516
+  },
+  {
+    "case_id": "bugsinpy_pandas_065",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "expected_bug_lines": [
+      4,
+      11,
+      13,
+      20,
+      29,
+      36
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import bz2\nfrom collections import abc\nimport gzip\nfrom io import BufferedIOBase, BytesIO\nimport mmap\nimport os\nimport pathlib",
+    "time": 0.0009832382202148438
+  },
+  {
+    "case_id": "bugsinpy_pandas_067",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nimport numpy as np\n\nfrom pandas._libs import NaT, algos as libalgos, lib, tslib, writers\nfrom pandas._libs.index import convert_scalar\nimport pandas._libs.internals as libinternals\nfrom pandas._libs.tslibs import Timedelta, conversion\n        # Override to return DatetimeArray and TimedeltaArray",
+    "time": 0.0010249614715576172
+  },
+  {
+    "case_id": "bugsinpy_pandas_070",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      31,
+      40
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "                # datetime64tz is handled correctly in agg_series,\n                #  so is excluded here.\n\n                # return the same type (Series) as our caller",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_pandas_071",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "is_datetime64_dtype,\nis_datetime64tz_dtype,\nis_datetime_or_timedelta_dtype,\nis_integer,\nis_list_like,\nis_scalar,\nis_timedelta64_dtype,\nx = _preprocess_for_cut(x)\nx, dtype = _coerce_to_type(x)\n\nif not np.iterable(bins):\n    if is_scalar(bins) and bins < 1:\n        raise ValueError(\"`bins` should be a positive integer.\")\n",
+    "time": 0.0019960403442382812
+  },
+  {
+    "case_id": "bugsinpy_pandas_072",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 4,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      11,
+      12,
+      14,
+      15,
+      16
+    ],
+    "detections": [
+      {
+        "line": 9,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `values` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": 12
+      },
+      {
+        "line": 18,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `values` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": 16
+      }
+    ],
+    "findings": [
+      {
+        "line": 9,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      },
+      {
+        "line": 18,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      }
+    ],
+    "miss_reason": "DETECTOR_MISS: Detectors found patterns at other lines but not near the expected bug lines",
+    "buggy_code": "\n# length checking\ncheck_setitem_lengths(indexer, value, values)\n\nif is_empty_indexer(indexer, arr_value):\n    # GH#8669 empty indexers\n    pass\n    #  be e.g. a list; see GH#6043\n    values[indexer] = value\n\n# if we are an exact match (ex-broadcasting),\n# then use the resultant dtype\nelif (\n    len(arr_value.shape)\n    and arr_value.shape[0] == values.shape[0]\n    and arr_value.size == values.size\n):\n    values[indexer] = value\n    try:\n        values = values.astype(arr_value.dtype)\n    except ValueError:\n        pass\n",
+    "time": 0.002020120620727539
+  },
+  {
+    "case_id": "bugsinpy_pandas_079",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "expected_bug_lines": [
+      10,
+      19,
+      40
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from pandas.core.groupby import ops\nfrom pandas.core.groupby.categorical import recode_for_groupby, recode_from_groupby\nfrom pandas.core.indexes.api import CategoricalIndex, Index, MultiIndex\nfrom pandas.core.series import Series\n\nfrom pandas.io.formats.printing import pprint_thing",
+    "time": 0.0009903907775878906
+  },
+  {
+    "case_id": "bugsinpy_pandas_083",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      4,
+      17,
+      24,
+      45
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n\ndef get_objs_combined_axis(\n    objs, intersect: bool = False, axis=0, sort: bool = True\n) -> Index:\n    \"\"\"\n    Extract combined index: return intersection or union (depending on the\n        The axis to extract indexes from.\n    sort : bool, default True\n        Whether the result index should come out sorted or not.\n\n    Returns\n    -------\n    Index\n    \"\"\"\n    obs_idxes = [obj._get_axis(axis) for obj in objs]\n    return _get_combined_index(obs_idxes, intersect=intersect, sort=sort)\n\n",
+    "time": 0.0009949207305908203
+  },
+  {
+    "case_id": "bugsinpy_pandas_086",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "@Substitution(\"\\ndata : DataFrame\")\n@Appender(_shared_docs[\"pivot\"], indents=1)\ndef pivot(data: \"DataFrame\", index=None, columns=None, values=None) -> \"DataFrame\":\n    if values is None:\n        cols = [columns] if index is None else [index, columns]\n        append = index is None\n",
+    "time": 0.0009970664978027344
+  },
+  {
+    "case_id": "bugsinpy_pandas_087",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      10
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from pandas import DataFrame\n\ndf = DataFrame(data, index=common_idx)\nif values is None:\n    df[\"__dummy__\"] = 0\n    kwargs = {\"aggfunc\": len, \"fill_value\": 0}\n    kwargs = {\"aggfunc\": aggfunc}\n\ntable = df.pivot_table(\n    \"__dummy__\",\n    index=rownames,\n    columns=colnames,\n    margins=margins,\n    **kwargs,\n)\n\n# Post-process",
+    "time": 0.0010333061218261719
+  },
+  {
+    "case_id": "bugsinpy_pandas_090",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 27,
+    "expected_bug_lines": [
+      4,
+      11,
+      18,
+      24,
+      26,
+      33,
+      34,
+      35,
+      36,
+      37,
+      49,
+      52,
+      59,
+      60,
+      62,
+      63,
+      70,
+      71,
+      80,
+      87,
+      88,
+      90,
+      91,
+      92,
+      93,
+      100,
+      101
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from shutil import rmtree\nimport string\nimport tempfile\nfrom typing import List, Optional, Union, cast\nimport warnings\nimport zipfile\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_pandas_091",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      8
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "@Appender(_shared_docs[\"searchsorted\"])\ndef searchsorted(self, value, side=\"left\", sorter=None):\n    if isinstance(value, (np.ndarray, Index)):\n        value = np.array(value, dtype=_TD_DTYPE, copy=False)\n    else:\n        value = Timedelta(value).asm8.view(_TD_DTYPE)\n\n    return self.values.searchsorted(value, side=side, sorter=sorter)\n\ndef is_type_compatible(self, typ) -> bool:\n    return typ == self.inferred_type or typ == \"timedelta\"\n",
+    "time": 0.002004384994506836
+  },
+  {
+    "case_id": "bugsinpy_pandas_094",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "expected_bug_lines": [
+      4,
+      11,
+      15,
+      16,
+      17,
+      18,
+      19,
+      26,
+      27
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nfrom pandas.core import algorithms\nfrom pandas.core.accessor import PandasDelegate\nfrom pandas.core.arrays import ExtensionArray, ExtensionOpsMixin",
+    "time": 0.0009999275207519531
+  },
+  {
+    "case_id": "bugsinpy_pandas_096",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n# adjust by business days first\nif bd != 0:\n    skip_bd = BusinessDay(n=bd)\n    # midnight business hour may not on BusinessDay\n    if not self.next_bday.is_on_offset(other):\n        prev_open = self._prev_opening_time(other)\n",
+    "time": 0.000995635986328125
+  },
+  {
+    "case_id": "bugsinpy_pandas_101",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "if is_object_dtype(dtype):\n    return tslib.ints_to_pydatetime(arr.view(np.int64))\nelif dtype == np.int64:\n    return arr.view(dtype)\n\n# allow frequency conversions\nif is_object_dtype(dtype):\n    return tslibs.ints_to_pytimedelta(arr.view(np.int64))\nelif dtype == np.int64:\n    return arr.view(dtype)\n\nif dtype not in [_INT64_DTYPE, _TD_DTYPE]:\n        pass\n",
+    "time": 0.0010104179382324219
+  },
+  {
+    "case_id": "bugsinpy_pandas_106",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nif is_categorical(target):\n    tgt_values = np.asarray(target)\nelif self.is_all_dates:\n    tgt_values = target.asi8\nelse:\n    tgt_values = target._ndarray_values\n",
+    "time": 0.001985311508178711
+  },
+  {
+    "case_id": "bugsinpy_pandas_114",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 16,
+    "expected_bug_lines": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from pandas.core.arrays import ExtensionArray\nfrom pandas.core.base import IndexOpsMixin, PandasObject\nimport pandas.core.common as com\nfrom pandas.core.indexers import maybe_convert_indices\nfrom pandas.core.indexes.frozen import FrozenList\nimport pandas.core.missing as missing\n        # if we have something that is Index-like, then\n        # use this, e.g. DatetimeIndex\n        # Things like `Series._get_value` (via .at) pass the EA directly here.",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_pandas_119",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "PASS",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [
+      6
+    ],
+    "detections": [
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `margin_dummy` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": 6
+      }
+    ],
+    "findings": [
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      }
+    ],
+    "miss_reason": "",
+    "buggy_code": "\nrow_names = result.index.names\ntry:\n    for dtype in set(result.dtypes):\n        cols = result.select_dtypes([dtype]).columns\n        margin_dummy[cols] = margin_dummy[cols].astype(dtype)\n    result = result.append(margin_dummy)\nexcept TypeError:\n        pass\n",
+    "time": 0.000982522964477539
+  },
+  {
+    "case_id": "bugsinpy_pandas_129",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "if is_datetime64_any_dtype(other) and is_timedelta64_dtype(self.dtype):\n    # ndarray[datetime64] cannot be subtracted from self, so\n    # we need to wrap in DatetimeArray/Index and flip the operation\n    if not isinstance(other, DatetimeLikeArrayMixin):\n        # Avoid down-casting DatetimeIndex\n        from pandas.core.arrays import DatetimeArray\n",
+    "time": 0.000995635986328125
+  },
+  {
+    "case_id": "bugsinpy_pandas_136",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      11
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "is_dtype_equal,\nis_extension_array_dtype,\nis_float_dtype,\nis_int64_dtype,\nis_integer,\nis_integer_dtype,\nis_list_like,",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_pandas_140",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "result = result.copy()\n\nobj_cols = [\n    idx for idx in range(len(result.columns)) if is_object_dtype(result.dtypes[idx])\n]\n\n# See GH#26285\n",
+    "time": 0.0009927749633789062
+  },
+  {
+    "case_id": "bugsinpy_pandas_143",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      5
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n@Appender(_index_shared_docs[\"get_indexer\"])\ndef get_indexer(self, target, method=None, limit=None, tolerance=None):\n    if not (method is None and tolerance is None and is_list_like(target)):\n        return super().get_indexer(target, method=method, tolerance=tolerance)\n\n    if self.step > 0:\n        start, stop, step = self.start, self.stop, self.step\n",
+    "time": 0.0010063648223876953
+  },
+  {
+    "case_id": "bugsinpy_pandas_144",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      5
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ndef _decorate_ticks(self, ax, name, ticklabels, start_edge, end_edge):\n    ax.set_xlim((start_edge, end_edge))\n    ax.set_xticks(self.tick_pos)\n    ax.set_xticklabels(ticklabels)\n    if name is not None and self.use_index:\n        ax.set_xlabel(name)\n\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_pandas_148",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      4,
+      5,
+      7,
+      14
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from pandas import Series\n\nif not should_reduce:\n\n    EMPTY_SERIES = Series([])\n    try:\n        r = self.f(EMPTY_SERIES, *self.args, **self.kwds)\n    except Exception:\n        pass\n    else:\n        should_reduce = not isinstance(r, Series)\n\nif should_reduce:\n    return self.obj._constructor_sliced(np.nan, index=self.agg_axis)\nelse:\n    return self.obj.copy()\n\n",
+    "time": 0.0009958744049072266
+  },
+  {
+    "case_id": "bugsinpy_pandas_149",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      4,
+      11,
+      12,
+      16
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nfrom pandas import DataFrame, get_option\n\nfrom pandas.io.common import get_filepath_or_buffer, is_s3_url\n\n\ndef get_engine(engine):\n        if partition_cols is not None:\n            kwargs[\"file_scheme\"] = \"hive\"\n\n        if is_s3_url(path):\n            # path is s3:// so we need to open the s3file in 'wb' mode.\n            # TODO: Support 'ab'\n\n            path, _, _, _ = get_filepath_or_buffer(path, mode=\"wb\")\n            # And pass the opened s3file to the fastparquet internal impl.\n            kwargs[\"open_with\"] = lambda path, _: path\n        else:\n            path, _, _, _ = get_filepath_or_buffer(path)\n",
+    "time": 0.0010077953338623047
+  },
+  {
+    "case_id": "bugsinpy_pandas_152",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from pandas.core.reshape.concat import concat\n\nif isinstance(to_append, (list, tuple)):\n    to_concat = [self] + to_append\nelse:\n    to_concat = [self, to_append]",
+    "time": 0.0009992122650146484
+  },
+  {
+    "case_id": "bugsinpy_pandas_155",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "def _on(self):\n\n    if self.on is None:\n        return self.obj.index\n    elif isinstance(self.obj, ABCDataFrame) and self.on in self.obj.columns:\n        return Index(self.obj[self.on])\n    else:\n        pass\n",
+    "time": 0.001001596450805664
+  },
+  {
+    "case_id": "bugsinpy_pandas_156",
+    "project": "pandas",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 1,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      5,
+      12
+    ],
+    "detections": [
+      {
+        "line": 12,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `left` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": 12
+      },
+      {
+        "line": 12,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.5,
+        "description": "Variable index on `right` which could be empty",
+        "verdict": "",
+        "matched_bug_line": 12
+      }
+    ],
+    "findings": [
+      {
+        "line": 12,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      }
+    ],
+    "miss_reason": "DETECTOR_MISS: Detectors found patterns at other lines but not near the expected bug lines",
+    "buggy_code": "this, other = self.align(other, join=\"outer\", axis=0, level=level, copy=False)\n\nnew_data = {}\nfor col, series in this.items():\n    new_data[col] = func(series.values, other.values)\n\nfill_value = self._get_op_result_fill_value(other, func)\n\nnew_data = {}\n\nfor col in left.columns:\n    new_data[col] = func(left[col], float(right[col]))\n",
+    "time": 0.001986265182495117
+  },
+  {
+    "case_id": "bugsinpy_pandas_157",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      11
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "is_bool,\nis_bool_dtype,\nis_categorical_dtype,\nis_datetime64_dtype,\nis_datetime64tz_dtype,\nis_datetimelike,\nis_dtype_equal,",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_pandas_160",
+    "project": "pandas",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "expected_bug_lines": [
+      4,
+      8,
+      13
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n# required min elements (otherwise we are adding overhead)\nif np.prod(a.shape) > _MIN_ELEMENTS:\n\n    # check for dtype compatibility\n    dtypes = set()\n    for o in [a, b]:\n        if hasattr(o, \"dtypes\"):\n            s = o.dtypes.value_counts()\n            if len(s) > 1:\n                return False\n            dtypes |= set(s.index.astype(str))\n        elif isinstance(o, np.ndarray):\n            dtypes |= {o.dtype.name}\n\n    # allowed are a superset\n",
+    "time": 0.001993894577026367
+  },
+  {
+    "case_id": "bugsinpy_pandas_169",
+    "project": "pandas",
+    "category": "division_by_zero",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "if is_transposed:\n    data = data.T\n\nresult = data._data.quantile(\n    qs=q, axis=1, interpolation=interpolation, transposed=is_transposed\n)\n",
+    "time": 0.001020669937133789
+  },
+  {
+    "case_id": "bugsinpy_scrapy_001",
+    "project": "scrapy",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      5,
+      9
+    ],
+    "detections": [
+      {
+        "line": 10,
+        "category": "division_by_zero",
+        "pattern": "unknown_divisor",
+        "confidence": 0.5,
+        "description": "Division by `'|'.join(domains)` which could be zero",
+        "verdict": "uncertain",
+        "matched_bug_line": -1
+      },
+      {
+        "line": 6,
+        "category": "division_by_zero",
+        "pattern": "unknown_divisor",
+        "confidence": 0.5,
+        "description": "Division by `domain` which could be zero",
+        "verdict": "uncertain",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [],
+    "miss_reason": "LOW_CONFIDENCE: Detector found suspicion at line 6 but confidence too low (0.50)",
+    "buggy_code": "if not allowed_domains:\n    return re.compile('')  # allow all by default\nurl_pattern = re.compile(\"^https?://.*$\")\nfor domain in allowed_domains:\n    if url_pattern.match(domain):\n        message = (\"allowed_domains accepts only domains, not URLs. \"\n                   \"Ignoring URL entry %s in allowed_domains.\" % domain)\n        warnings.warn(message, URLWarning)\ndomains = [re.escape(d) for d in allowed_domains if d is not None]\nregex = r'^(.*\\.)?(%s)$' % '|'.join(domains)\nreturn re.compile(regex)\n\n",
+    "time": 0.0019783973693847656
+  },
+  {
+    "case_id": "bugsinpy_scrapy_003",
+    "project": "scrapy",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      2,
+      9
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import logging\nfrom six.moves.urllib.parse import urljoin\n\nfrom w3lib.url import safe_url_string\n",
+    "time": 0.0010077953338623047
+  },
+  {
+    "case_id": "bugsinpy_scrapy_008",
+    "project": "scrapy",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "class ItemMeta(ABCMeta):\n\n    def __new__(mcs, class_name, bases, attrs):\n        new_bases = tuple(base._class for base in bases if hasattr(base, '_class'))\n        _class = super(ItemMeta, mcs).__new__(mcs, 'x_' + class_name, new_bases, attrs)\n\n\n        new_attrs['fields'] = fields\n        new_attrs['_class'] = _class\n        return super(ItemMeta, mcs).__new__(mcs, class_name, bases, new_attrs)\n\n\n",
+    "time": 0.001989126205444336
+  },
+  {
+    "case_id": "bugsinpy_scrapy_010",
+    "project": "scrapy",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "expected_bug_lines": [
+      6,
+      13,
+      14
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import logging\nfrom six.moves.urllib.parse import urljoin\n\nfrom scrapy.http import HtmlResponse\nfrom scrapy.utils.response import get_meta_refresh\nfrom scrapy.utils.python import to_native_str\nfrom scrapy.exceptions import IgnoreRequest, NotConfigured\n\nlogger = logging.getLogger(__name__)",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_scrapy_012",
+    "project": "scrapy",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "selectorlist_cls = SelectorList\n\ndef __init__(self, response=None, text=None, type=None, root=None, _root=None, **kwargs):\n    st = _st(response, type or self._default_type)\n\n    if _root is not None:\n        pass\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_scrapy_014",
+    "project": "scrapy",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      15
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from gzip import GzipFile\n\nimport six\n\n\n# - Python>=3.5 GzipFile's read() has issues returning leftover\n#   uncompressed data when input is corrupted",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_scrapy_017",
+    "project": "scrapy",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 7,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+    ],
+    "detections": [
+      {
+        "line": 11,
+        "category": "division_by_zero",
+        "pattern": "unknown_divisor",
+        "confidence": 0.5,
+        "description": "Division by `(status, to_native_str(http.RESPONSES.get(int(status))))` which could be zero",
+        "verdict": "uncertain",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [],
+    "miss_reason": "LOW_CONFIDENCE: Detector found suspicion at line 11 but confidence too low (0.50)",
+    "buggy_code": "\ndef response_status_message(status):\n    \"\"\"Return status code plus status text descriptive message\n\n    >>> response_status_message(200)\n    '200 OK'\n\n    >>> response_status_message(404)\n    '404 Not Found'\n    \"\"\"\n    return '%s %s' % (status, to_native_str(http.RESPONSES.get(int(status))))\n\n\ndef response_httprepr(response):\n        pass\n",
+    "time": 0.0010271072387695312
+  },
+  {
+    "case_id": "bugsinpy_scrapy_018",
+    "project": "scrapy",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ndef from_content_disposition(self, content_disposition):\n    try:\n        filename = to_native_str(content_disposition).split(';')[1].split('=')[1]\n        filename = filename.strip('\"\\'')\n        return self.from_filename(filename)\n    except IndexError:\n        pass\n",
+    "time": 0.0009810924530029297
+  },
+  {
+    "case_id": "bugsinpy_scrapy_023",
+    "project": "scrapy",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 7,
+    "expected_bug_lines": [
+      4,
+      11,
+      18,
+      24,
+      30,
+      37,
+      44
+    ],
+    "detections": [
+      {
+        "line": 11,
+        "category": "division_by_zero",
+        "pattern": "unknown_divisor",
+        "confidence": 0.5,
+        "description": "Division by `(unquote(user), unquote(password))` which could be zero",
+        "verdict": "uncertain",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [],
+    "miss_reason": "LOW_CONFIDENCE: Detector found suspicion at line 11 but confidence too low (0.50)",
+    "buggy_code": "\nfrom scrapy.utils.httpobj import urlparse_cached\nfrom scrapy.exceptions import NotConfigured\n\n\nclass HttpProxyMiddleware(object):\n\n        proxy_url = urlunparse((proxy_type or orig_type, hostport, '', '', '', ''))\n\n        if user:\n            user_pass = '%s:%s' % (unquote(user), unquote(password))\n            creds = base64.b64encode(user_pass).strip()\n        else:\n            creds = None\n        creds, proxy = self.proxies[scheme]\n        request.meta['proxy'] = proxy\n        if creds:\n            request.headers['Proxy-Authorization'] = 'Basic ' + creds",
+    "time": 0.0009870529174804688
+  },
+  {
+    "case_id": "bugsinpy_scrapy_026",
+    "project": "scrapy",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "expected_bug_lines": [
+      4,
+      6,
+      13,
+      14,
+      16,
+      17
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "def getbool(self, name, default=False):\n    \"\"\"\n    Get a setting value as a boolean.\n\n    ``1``, ``'1'``, and ``True`` return ``True``, while ``0``, ``'0'``,\n    ``False`` and ``None`` return ``False``. \n\n    For example, settings populated through environment variables set to\n    ``'0'`` will return ``False`` when using this method.\n    if basename in self:\n        warnings.warn('_BASE settings are deprecated.',\n                      category=ScrapyDeprecationWarning)\n        compsett = BaseSettings(self[name + \"_BASE\"], priority='default')\n        compsett.update(self[name])\n        return compsett\n    else:\n        return self[name]\n\ndef getpriority(self, name):\n    \"\"\"\n",
+    "time": 0.0010085105895996094
+  },
+  {
+    "case_id": "bugsinpy_scrapy_027",
+    "project": "scrapy",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ndef process_response(self, request, response, spider):\n    if (request.meta.get('dont_redirect', False) or\n           response.status in getattr(spider, 'handle_httpstatus_list', [])):\n        return response\n\n    if request.method == 'HEAD':\n        pass\n",
+    "time": 0.0010256767272949219
+  },
+  {
+    "case_id": "bugsinpy_scrapy_033",
+    "project": "scrapy",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 49,
+    "expected_bug_lines": [
+      4,
+      11,
+      14,
+      17,
+      24,
+      31,
+      40,
+      47,
+      54,
+      61,
+      68,
+      83,
+      98,
+      104,
+      105,
+      106,
+      117,
+      118,
+      119,
+      120,
+      123,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      133,
+      134,
+      135,
+      136,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      146,
+      147,
+      148,
+      149,
+      151,
+      152,
+      153,
+      154,
+      166,
+      181,
+      188,
+      202
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from scrapy.http import Response, Request\nfrom scrapy.utils.misc import load_object\nfrom scrapy.utils.reactor import CallLaterOnce\nfrom scrapy.utils.log import logformatter_adapter\n\nlogger = logging.getLogger(__name__)\n",
+    "time": 0.0009768009185791016
+  },
+  {
+    "case_id": "bugsinpy_spacy_001",
+    "project": "spacy",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      5
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nclass ErrorsWithCodes(object):\n    def __getattribute__(self, code):\n        msg = getattr(err_cls, code)\n        return \"[{code}] {msg}\".format(code=code, msg=msg)\n\nreturn ErrorsWithCodes()\n\n",
+    "time": 0.0010464191436767578
+  },
+  {
+    "case_id": "bugsinpy_thefuck_001",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      6
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n\ndef get_new_command(command):\n    broken_cmd = re.findall(r'ERROR: unknown command \\\"([a-z]+)\\\"',\n                            command.output)[0]\n    new_cmd = re.findall(r'maybe you meant \\\"([a-z]+)\\\"', command.output)[0]\n\n    return replace_argument(command.script, broken_cmd, new_cmd)\n",
+    "time": 0.0009405612945556641
+  },
+  {
+    "case_id": "bugsinpy_thefuck_002",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "tf_entry_points = ['thefuck', 'fuck']\n\nbins = [exe.name.decode('utf8') if six.PY2 else exe.name\n        for path in os.environ.get('PATH', '').split(':')\n        for exe in _safe(lambda: list(Path(path).iterdir()), [])\n        if not _safe(exe.is_dir, True)\n        and exe.name not in tf_entry_points]\n",
+    "time": 0.0029659271240234375
+  },
+  {
+    "case_id": "bugsinpy_thefuck_003",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      6
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ndef info(self):\n    \"\"\"Returns the name and version of the current shell\"\"\"\n    proc = Popen(['fish', '-c', 'echo $FISH_VERSION'],\n                 stdout=PIPE, stderr=DEVNULL)\n    version = proc.stdout.read().decode('utf-8').strip()\n    return u'Fish Shell {}'.format(version)\n\ndef put_to_history(self, command):\n        pass\n",
+    "time": 0.0020575523376464844
+  },
+  {
+    "case_id": "bugsinpy_thefuck_004",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [
+      4,
+      5,
+      6
+    ],
+    "detections": [
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "pattern": "split_unpack",
+        "confidence": 0.75,
+        "description": "Tuple unpacking expects 2 parts from `.split()` but input may have fewer separators",
+        "verdict": "likely_bug",
+        "matched_bug_line": 6
+      }
+    ],
+    "findings": [
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "confidence": 0.782,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['risky_pattern:split_unpack']. Confidence: 75%"
+      }
+    ],
+    "miss_reason": "",
+    "buggy_code": "def _get_aliases(overridden):\n    aliases = {}\n    proc = Popen(['fish', '-ic', 'alias'], stdout=PIPE, stderr=DEVNULL)\n    alias_out = proc.stdout.read().decode('utf-8').strip().split('\\n')\n    for alias in alias_out:\n        name, value = alias.replace('alias ', '', 1).split(' ', 1)\n        if name not in overridden:\n            aliases[name] = value\n    return aliases\n",
+    "time": 0.0019497871398925781
+  },
+  {
+    "case_id": "bugsinpy_thefuck_006",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      11
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "@git_support\ndef match(command):\n    return (\"fatal: A branch named '\" in command.output\n            and \" already exists.\" in command.output)\n\n\n@git_support\n@eager\ndef get_new_command(command):\n    branch_name = re.findall(\n        r\"fatal: A branch named '([^']*)' already exists.\", command.output)[0]",
+    "time": 0.0008668899536132812
+  },
+  {
+    "case_id": "bugsinpy_thefuck_008",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      7,
+      14
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n\ndef _parse_operations(help_text_lines):\n    # The regex has to be a bytes-style regex since reading from a file\n    # like stdin returns a bytes-style object and a string-style regex\n    # wouldn't work.\n    operation_regex = re.compile(b'^([a-z-]+) +', re.MULTILINE)\n    return operation_regex.findall(help_text_lines)\n\n\n    proc = subprocess.Popen([\"dnf\", '--help'],\n                            stdout=subprocess.PIPE,\n                            stderr=subprocess.PIPE)\n    lines = proc.stdout.read()\n\n    return _parse_operations(lines)\n\n",
+    "time": 0.001123666763305664
+  },
+  {
+    "case_id": "bugsinpy_thefuck_010",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "expected_bug_lines": [
+      10,
+      11,
+      13
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "if '2' in command.script:\n    return command.script.replace(\"2\", \"3\")\n\nsplit_cmd2 = command.script_parts\nsplit_cmd3 = split_cmd2[:]\n\nsplit_cmd2.insert(1, ' 2 ')\nsplit_cmd3.insert(1, ' 3 ')\n\nlast_arg = command.script_parts[-1]\n\nreturn [\n    last_arg + ' --help',\n    \"\".join(split_cmd3),\n    \"\".join(split_cmd2),\n]\n",
+    "time": 0.0010018348693847656
+  },
+  {
+    "case_id": "bugsinpy_thefuck_011",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      5
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n@git_support\ndef get_new_command(command):\n    push_upstream = command.stderr.split('\\n')[-3].strip().partition('git ')[2]\n    return replace_argument(command.script, 'push', push_upstream)\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_thefuck_014",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nclass Fish(Generic):\n    def _get_overridden_aliases(self):\n        overridden_aliases = os.environ.get('TF_OVERRIDDEN_ALIASES', '').strip()\n        if overridden_aliases:\n            return [alias.strip() for alias in overridden_aliases.split(',')]\n        else:\n            return ['cd', 'grep', 'ls', 'man', 'open']\n\n    def app_alias(self, fuck):\n        # It is VERY important to have the variables declared WITHIN the alias\n        pass\n",
+    "time": 0.0010013580322265625
+  },
+  {
+    "case_id": "bugsinpy_thefuck_015",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      4,
+      5,
+      11,
+      12
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n@git_support\ndef match(command):\n    return ('did not match any file(s) known to git.' in command.stderr\n            and \"Did you forget to 'git add'?\" in command.stderr)\n\n\n@git_support\ndef get_new_command(command):\n    missing_file = re.findall(\n            r\"error: pathspec '([^']*)' \"\n            r\"did not match any file\\(s\\) known to git.\", command.stderr)[0]\n\n    formatme = shell.and_('git add -- {}', '{}')\n    return formatme.format(missing_file, command.script)\n",
+    "time": 0.0010008811950683594
+  },
+  {
+    "case_id": "bugsinpy_thefuck_016",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 7,
+    "expected_bug_lines": [
+      4,
+      5,
+      6,
+      23,
+      25,
+      26,
+      35
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nclass Bash(Generic):\n    def app_alias(self, fuck):\n        alias = \"TF_ALIAS={0}\" \\\n                \" alias {0}='PYTHONIOENCODING=utf-8\" \\\n                \" TF_CMD=$(TF_SHELL_ALIASES=$(alias) thefuck $(fc -ln -1)) && \" \\\n                \" eval $TF_CMD\".format(fuck)\n",
+    "time": 0.0008759498596191406
+  },
+  {
+    "case_id": "bugsinpy_thefuck_017",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 10,
+    "expected_bug_lines": [
+      1,
+      4,
+      11,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      33
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from subprocess import Popen, PIPE\nimport os\nfrom ..conf import settings\nfrom ..utils import DEVNULL, memoize, cache\nfrom .generic import Generic\n\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_thefuck_020",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      10,
+      17
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import os\nimport zipfile\nfrom thefuck.utils import for_app\n\n\ndef _is_bad_zip(file):\n    # unzip [-flags] file[.zip] [file(s) ...] [-x file(s) ...]\n    #                ^          ^ files to unzip from the archive\n    #                archive to unzip\n    for c in command.script.split()[1:]:\n        if not c.startswith('-'):\n            if c.endswith('.zip'):\n                return c\n\n\ndef get_new_command(command):\n    return '{} -d {}'.format(command.script, _zip_file(command)[:-4])\n\n\ndef side_effect(old_cmd, command):\n        pass\n",
+    "time": 0.0010061264038085938
+  },
+  {
+    "case_id": "bugsinpy_thefuck_021",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      5
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n@git_support\ndef match(command):\n    return (command.script.split()[1] == 'stash'\n            and 'usage:' in command.stderr)\n\n# git's output here is too complicated to be parsed (see the test file)",
+    "time": 0.0009915828704833984
+  },
+  {
+    "case_id": "bugsinpy_thefuck_022",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "expected_bug_lines": [
+      4,
+      5,
+      6
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ndef _realise(self):\n    \"\"\"Realises generator, removes duplicates and sorts commands.\"\"\"\n    commands = self._remove_duplicates(self._commands)\n    self._cached = [self._cached[0]] + sorted(\n        commands, key=lambda corrected_command: corrected_command.priority)\n    self._realised = True\n    debug('SortedCommandsSequence was realised with: {}, after: {}'.format(\n        self._cached, '\\n'.join(format_stack())), self._settings)\n",
+    "time": 0.0009529590606689453
+  },
+  {
+    "case_id": "bugsinpy_thefuck_024",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 8,
+    "expected_bug_lines": [
+      4,
+      5,
+      16,
+      17,
+      23,
+      26,
+      27,
+      28
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nCommand = namedtuple('Command', ('script', 'stdout', 'stderr'))\n\nCorrectedCommand = namedtuple('CorrectedCommand', ('script', 'side_effect', 'priority'))\n\nRule = namedtuple('Rule', ('name', 'match', 'get_new_command',\n                           'enabled_by_default', 'side_effect',\n                           'priority', 'requires_output'))\n\n\nclass RulesNamesList(list):\n    \"\"\"Wrapper a top of list for storing rules names.\"\"\"",
+    "time": 0.0009984970092773438
+  },
+  {
+    "case_id": "bugsinpy_thefuck_026",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      7
+    ],
+    "detections": [
+      {
+        "line": 6,
+        "category": "index_out_of_bounds",
+        "pattern": "hardcoded_index",
+        "confidence": 0.2,
+        "description": "Index `cmds[2]` could fail -- `cmds` may be empty or too short",
+        "verdict": "false_positive",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [],
+    "miss_reason": "AGENT_DISMISSED: Detector found suspicion at line 6 but agent marked it as false_positive (conf=0.20)",
+    "buggy_code": "\ndef get_new_command(command, settings):\n    cmds = command.script.split(' ')\n    machine = \"\"\n    if len(cmds) >= 3:\n        machine = cmds[2]\n    return shells.and_(\"vagrant up \" +  machine, command.script)\n",
+    "time": 0.0009922981262207031
+  },
+  {
+    "case_id": "bugsinpy_thefuck_027",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n\ndef get_new_command(command, settings):\n    return 'open http://' + command.script[5:]\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_thefuck_028",
+    "project": "thefuck",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 8,
+    "expected_bug_lines": [
+      3,
+      13,
+      16,
+      17,
+      30,
+      31,
+      32,
+      33
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import re\nimport os\nfrom thefuck.utils import memoize\nfrom thefuck import shells\n\n\npatterns = (\n        # js, node:\n        '^    at {file}:{line}:{col}',\n        # lua:\n        '^lua: {file}:{line}:',\n        # fish:\n        '^{file} \\(line {line}\\):',\n        # bash, sh, ssh:\n        '^{file}: line {line}: ',\n        # ghc, make, ruby, zsh:\n        '^{file}:{line}:',\n        # cargo, clang, gcc, go, pep8, rustc:\n        '^{file}:{line}:{col}',\n        # perl:\n        'at {file} line {line}',\n    )",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_thefuck_030",
+    "project": "thefuck",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n\ndef match(command, settings):\n    return 'EDITOR' in os.environ and _search(command.stderr)\n\n\ndef get_new_command(command, settings):\n        pass\n",
+    "time": 0.0009937286376953125
+  },
+  {
+    "case_id": "bugsinpy_tornado_004",
+    "project": "tornado",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "expected_bug_lines": [
+      4,
+      7,
+      12,
+      13
+    ],
+    "detections": [
+      {
+        "line": 10,
+        "category": "division_by_zero",
+        "pattern": "unknown_divisor",
+        "confidence": 0.5,
+        "description": "Division by `(size,)` which could be zero",
+        "verdict": "uncertain",
+        "matched_bug_line": -1
+      }
+    ],
+    "findings": [],
+    "miss_reason": "LOW_CONFIDENCE: Detector found suspicion at line 10 but confidence too low (0.50)",
+    "buggy_code": "size = self.get_content_size()\nif request_range:\n    start, end = request_range\n    if (start is not None and start >= size) or end == 0:\n        # As per RFC 2616 14.35.1, a range is not satisfiable only: if\n        # the first requested byte is equal to or greater than the\n        # content, or when a suffix with length 0 is specified\n        self.set_status(416)  # Range Not Satisfiable\n        self.set_header(\"Content-Type\", \"text/plain\")\n        self.set_header(\"Content-Range\", \"bytes */%s\" % (size,))\n        return\n    if start is not None and start < 0:\n        start += size\n    if end is not None and end > size:\n        # Clients sometimes blindly use a large range to limit their\n        # download size; cap the endpoint at the actual file size.\n        pass\n",
+    "time": 0.0010097026824951172
+  },
+  {
+    "case_id": "bugsinpy_tornado_006",
+    "project": "tornado",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      11
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import time\nimport traceback\nimport math\nimport weakref\n\nfrom tornado.concurrent import Future, is_future, chain_future, future_set_exc_info, future_add_done_callback  # noqa: E501\nfrom tornado.log import app_log, gen_log",
+    "time": 0.000997304916381836
+  },
+  {
+    "case_id": "bugsinpy_tornado_011",
+    "project": "tornado",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\nif content_length is not None:\n    return self._read_fixed_body(content_length, delegate)\nif headers.get(\"Transfer-Encoding\") == \"chunked\":\n    return self._read_chunked_body(delegate)\nif self.is_client:\n    return self._read_body_until_close(delegate)\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_tqdm_004",
+    "project": "tqdm",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n# apply custom scale if necessary\nif unit_scale and unit_scale not in (True, 1):\n    total *= unit_scale\n    n *= unit_scale\n    if rate:\n        rate *= unit_scale  # by default rate = 1 / self.avg_time\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_tqdm_005",
+    "project": "tqdm",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "expected_bug_lines": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "if disable is None and hasattr(file, \"isatty\") and not file.isatty():\n    disable = True\n\nif disable:\n    self.iterable = iterable\n    self.disable = disable\n    self.pos = self._get_free_pos(self)\n    self._instances.remove(self)\n    self.n = initial\n    return\n",
+    "time": 0.001999378204345703
+  },
+  {
+    "case_id": "bugsinpy_tqdm_007",
+    "project": "tqdm",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "# ((opt, type), ... )\nRE_OPTS = re.compile(r'\\n {8}(\\S+)\\s{2,}:\\s*([^,]+)')\n# better split method assuming no positional args\nRE_SHLEX = re.compile(r'\\s*--?([^\\s=]+)(?:\\s*|=|$)')\n\n# TODO: add custom support for some of the following?\nUNSUPPORTED_OPTS = ('iterable', 'gui', 'out', 'file')\n",
+    "time": 0.001001119613647461
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_006",
+    "project": "youtube-dl",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "expected_bug_lines": [
+      4,
+      11,
+      14
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ndef parse_dfxp_time_expr(time_expr):\n    if not time_expr:\n        return 0.0\n\n    mobj = re.match(r'^(?P<time_offset>\\d+(?:\\.\\d+)?)s?$', time_expr)\n    if mobj:\n        raise ValueError('Invalid dfxp/TTML subtitle')\n\n    for para, index in zip(paras, itertools.count(1)):\n        begin_time = parse_dfxp_time_expr(para.attrib['begin'])\n        end_time = parse_dfxp_time_expr(para.attrib.get('end'))\n        if not end_time:\n            end_time = begin_time + parse_dfxp_time_expr(para.attrib['dur'])",
+    "time": 0.001975536346435547
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_007",
+    "project": "youtube-dl",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      5
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "if v in ('true', 'false', 'null'):\n    return v\nif v.startswith('\"'):\n    return v\nif v.startswith(\"'\"):\n    v = v[1:-1]",
+    "time": 0.0009946823120117188
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_011",
+    "project": "youtube-dl",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      5
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\ndef str_to_int(int_str):\n    \"\"\" A more relaxed version of int_or_none \"\"\"\n    if int_str is None:\n        return None\n    int_str = re.sub(r'[,\\.\\+]', '', int_str)\n    return int(int_str)\n\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_017",
+    "project": "youtube-dl",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "\ndef cli_bool_option(params, command_option, param, true_value='true', false_value='false', separator=None):\n    param = params.get(param)\n    assert isinstance(param, bool)\n    if separator:\n        return [command_option + separator + (true_value if param else false_value)]\n",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_021",
+    "project": "youtube-dl",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      8
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\n\ndef urljoin(base, path):\n    if not isinstance(path, compat_str) or not path:\n        return None\n    if re.match(r'^(?:https?:)?//', path):\n        return path\n    if not isinstance(base, compat_str) or not re.match(r'^(?:https?:)?//', base):\n        return None\n    return compat_urlparse.urljoin(base, path)\n\n",
+    "time": 0.001001596450805664
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_024",
+    "project": "youtube-dl",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 1,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      8,
+      15
+    ],
+    "detections": [
+      {
+        "line": 7,
+        "category": "division_by_zero",
+        "pattern": "unknown_divisor",
+        "confidence": 0.5,
+        "description": "Division by `m.group('op')` which could be zero",
+        "verdict": "uncertain",
+        "matched_bug_line": -1
+      },
+      {
+        "line": 3,
+        "category": "index_out_of_bounds",
+        "pattern": "variable_index",
+        "confidence": 0.6,
+        "description": "Variable index on `COMPARISON_OPERATORS` which could be empty",
+        "verdict": "likely_bug",
+        "matched_bug_line": 4
+      }
+    ],
+    "findings": [
+      {
+        "line": 3,
+        "category": "index_out_of_bounds",
+        "confidence": 0.61,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['index_without_bounds_check']. Confidence: 60%"
+      }
+    ],
+    "miss_reason": "LOW_CONFIDENCE: Detector found suspicion at line 7 but confidence too low (0.50)",
+    "buggy_code": "m = operator_rex.search(filter_part)\nif m:\n    op = COMPARISON_OPERATORS[m.group('op')]\n    if m.group('strval') is not None:\n        if m.group('op') not in ('=', '!='):\n            raise ValueError(\n                'Operator %s does not support string values!' % m.group('op'))\n        comparison_value = m.group('strval')",
+    "time": 0.001004934310913086
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_030",
+    "project": "youtube-dl",
+    "category": "none_dereference",
+    "status": "PASS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "",
+    "buggy_code": "format_spec = selector.selector\n\ndef selector_function(formats):\n    if format_spec == 'all':\n        for f in formats:\n            yield f\n",
+    "time": 0.0009539127349853516
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_033",
+    "project": "youtube-dl",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 7,
+    "expected_bug_lines": [
+      3,
+      4,
+      11,
+      12,
+      19,
+      28,
+      35
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "from __future__ import unicode_literals\n\nimport re\n\nfrom .subtitles import SubtitlesInfoExtractor\nfrom .common import ExtractorError\nfrom ..utils import parse_iso8601",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_036",
+    "project": "youtube-dl",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "class FacebookIE(InfoExtractor):\n    _VALID_URL = r'''(?x)\n        https?://(?:\\w+\\.)?facebook\\.com/\n        (?:[^#?]*\\#!/)?\n        (?:video/video\\.php|photo\\.php|video/embed)\\?(?:.*?)\n        (?:v|video_id)=(?P<id>[0-9]+)\n        (?:.*)'''\n",
+    "time": 0.001043558120727539
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_040",
+    "project": "youtube-dl",
+    "category": "none_dereference",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "expected_bug_lines": [
+      4,
+      17,
+      20,
+      23,
+      30
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "import io\nimport itertools\nimport os\nfrom struct import unpack, pack\nimport time\nimport xml.etree.ElementTree as etree\n\nfrom .common import FileDownloader\nfrom .http import HttpFD",
+    "time": 0.0
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_041",
+    "project": "youtube-dl",
+    "category": "index_out_of_bounds",
+    "status": "MISS",
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "expected_bug_lines": [
+      4,
+      6
+    ],
+    "detections": [],
+    "findings": [],
+    "miss_reason": "DETECTOR_MISS: No suspicions generated -- AST detectors did not recognize the bug pattern",
+    "buggy_code": "\"\"\"Return a string with the date in the format YYYYMMDD\"\"\"\nupload_date = None\n#Replace commas\ndate_str = date_str.replace(',',' ')\n# %z (UTC offset) is only supported in python>=3.2\ndate_str = re.sub(r' ?(\\+|-)[0-9:]*$', '', date_str)",
+    "time": 0.001007080078125
+  },
+  {
+    "case_id": "bugsinpy_youtube-dl_043",
+    "project": "youtube-dl",
+    "category": "index_out_of_bounds",
+    "status": "PASS",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "expected_bug_lines": [
+      4
+    ],
+    "detections": [
+      {
+        "line": 7,
+        "category": "none_dereference",
+        "pattern": "attribute_access_on_optional",
+        "confidence": 0.9,
+        "description": "Variable `m` may be None when accessed via `m.group()` (assigned from `re.match('(?:https?:|)//[^/]+/(?:[^/?#]+/)?([^/?#]+)/?(?:[?#]|$)', url)`)",
+        "verdict": "likely_bug",
+        "matched_bug_line": 4
+      }
+    ],
+    "findings": [
+      {
+        "line": 7,
+        "category": "none_dereference",
+        "confidence": 0.98,
+        "verdict": "likely_bug",
+        "description": "[Simulation] Evidence: ['variable_can_be_none', 'no_none_guard_found']. Confidence: 90%"
+      }
+    ],
+    "miss_reason": "",
+    "buggy_code": "\n\ndef url_basename(url):\n    m = re.match(r'(?:https?:|)//[^/]+/(?:[^/?#]+/)?([^/?#]+)/?(?:[?#]|$)', url)\n    if not m:\n        return u''\n    return m.group(1)\n",
+    "time": 0.0009927749633789062
+  }
+]

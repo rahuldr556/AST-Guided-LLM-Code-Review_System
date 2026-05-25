@@ -1,0 +1,13 @@
+{
+  "name": "ast-guided-llm-code-review",
+  "version": "1.0.0",
+  "description": "AST-Guided LLM Code Review Framework with multi-agent specialization, RAG, confidence calibration, adaptive slicing, and cross-detector correlation",
+  "main": "src/main.py",
+  "scripts": {
+    "review": "python -m src.main",
+    "test": "python -m pytest tests/ -v",
+    "evaluate": "python -m src.evaluate",
+    "calibrate": "python -m src.calibrate"
+  },
+  "python_requires": ">=3.9"
+}
